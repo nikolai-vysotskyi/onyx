@@ -207,18 +207,38 @@ Each model shows how many documents it can embed per minute on one CPU core, and
 ### Bring Your Own Model or Proxy
 
 To use a model that is not in the list, expand **Advanced: bring your own model or proxy** at the bottom of a tab.
-On the **Cloud-based** tab, click **Add Configuration** for LiteLLM, Azure, or Bifrost. On the **Self-hosted** tab,
-click **Add Custom Model**.
+On the **Cloud-based** tab, click **Add Configuration** for LiteLLM, Azure, Bifrost, or OpenAI-Compatible.
+On the **Self-hosted** tab, click **Add Custom Model**.
 
 | Option | Use it for | What you enter |
 | --- | --- | --- |
 | **LiteLLM** | A model behind a LiteLLM proxy | The API base URL, the API key, and the model details |
 | **Azure** | An Azure OpenAI deployment | The target URL, the API key, the API version, the deployment name, and the model details |
 | **Bifrost** | A model behind a Bifrost gateway | The base URL, the API key (optional), and the model name. Onyx embeds a test string to find the dimension. |
+| **OpenAI-Compatible** | A model on any endpoint that implements `POST /v1/embeddings` | The base URL, the API key, the model name, the model dimension, and optional **Embedding Dimensions** |
 | **Custom Model** | A Hugging Face embedding model that runs on Onyx's model servers | The model details |
 
 The model details are the model name, the model dimension, the query and passage prefixes, and normalization.
 Use the values from the model's documentation. Incorrect or missing prefixes make the embeddings less accurate.
+
+#### Example: AssetFeed embeddings
+
+AssetFeed provides an OpenAI-compatible embeddings endpoint.
+Create an API key on the [AssetFeed API keys
+page](https://assetfeed.com/api-keys?utm_source=onyx-dot-app-onyx&utm_medium=integration).
+You can try the model on the [AssetFeed embeddings
+page](https://assetfeed.com/models/embeddings?utm_source=onyx-dot-app-onyx&utm_medium=integration).
+In **OpenAI-Compatible**, enter these values:
+
+| Field | Value |
+| --- | --- |
+| Base URL | `https://api.assetfeed.com/api/v1/models` |
+| API key | Your AssetFeed API key |
+| Model name | `assetfeed/assetfeed-embed-v1` |
+| Model Dimension | `1024` |
+
+The model supports the dimensions 1024, 512, and 256. To use a shorter vector,
+set **Embedding Dimensions** to 512 or 256.
 
 ### Legacy Models
 
